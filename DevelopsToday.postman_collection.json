@@ -1,0 +1,273 @@
+{
+	"info": {
+		"_postman_id": "1c8f2d44-82f0-4a89-8dc0-13d686bb774f",
+		"name": "DevelopsToday",
+		"schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+		"_exporter_id": "31644872",
+		"_collection_link": "https://renta8.postman.co/workspace/renta-Workspace~f5ca2658-bb6e-45cc-b99a-a171d9b336c0/collection/31644872-1c8f2d44-82f0-4a89-8dc0-13d686bb774f?action=share&source=collection_link&creator=31644872"
+	},
+	"item": [
+		{
+			"name": "Get list of cats",
+			"request": {
+				"method": "GET",
+				"header": [],
+				"url": {
+					"raw": "/cats/",
+					"path": [
+						"cats",
+						""
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "Add cats",
+			"request": {
+				"method": "POST",
+				"header": [],
+				"body": {
+					"mode": "raw",
+					"raw": "{\r\n  \"name\": \"Midnight\",\r\n  \"years_of_experience\": 3,\r\n  \"breed\": \"Maine Coon\",\r\n  \"salary\": \"500.00\"\r\n}",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "{{base_url}}/cats/",
+					"host": [
+						"{{base_url}}"
+					],
+					"path": [
+						"cats",
+						""
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "Cat detail",
+			"request": {
+				"method": "GET",
+				"header": [],
+				"url": {
+					"raw": "{{base_url}}/cats/6/",
+					"host": [
+						"{{base_url}}"
+					],
+					"path": [
+						"cats",
+						"6",
+						""
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "Update cat",
+			"request": {
+				"method": "PATCH",
+				"header": [],
+				"body": {
+					"mode": "raw",
+					"raw": "{\r\n  \"salary\": \"550.00\"\r\n}",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "{{base_url}}/cats/6/",
+					"host": [
+						"{{base_url}}"
+					],
+					"path": [
+						"cats",
+						"6",
+						""
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "Delete cat",
+			"request": {
+				"method": "DELETE",
+				"header": [],
+				"url": {
+					"raw": "{{base_url}}/cats/{id}/",
+					"host": [
+						"{{base_url}}"
+					],
+					"path": [
+						"cats",
+						"{id}",
+						""
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "Add mission",
+			"request": {
+				"method": "POST",
+				"header": [],
+				"body": {
+					"mode": "raw",
+					"raw": "{\r\n  \"cat\": null,\r\n  \"completed\": false,\r\n  \"targets\": [\r\n    {\"name\": \"Target Alpha\", \"country\": \"France\", \"notes\": \"\", \"completed\": false},\r\n    {\"name\": \"Target Beta\", \"country\": \"Germany\", \"notes\": \"\", \"completed\": false}\r\n  ]\r\n}\r\n",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "{{base_url}}/missions/",
+					"host": [
+						"{{base_url}}"
+					],
+					"path": [
+						"missions",
+						""
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "Assign mission to cat",
+			"request": {
+				"method": "POST",
+				"header": [],
+				"body": {
+					"mode": "raw",
+					"raw": "{\r\n  \"cat_id\": 1\r\n}",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "{{base_url}}/missions/{id}/assign-cat/",
+					"host": [
+						"{{base_url}}"
+					],
+					"path": [
+						"missions",
+						"{id}",
+						"assign-cat",
+						""
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "Update target notes / complete",
+			"request": {
+				"method": "PATCH",
+				"header": [],
+				"body": {
+					"mode": "raw",
+					"raw": "{\r\n  \"notes\": \"Observed activity\",\r\n  \"completed\": true\r\n}",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "{{base_url}}/missions/{mission_id}/targets/{target_id}/",
+					"host": [
+						"{{base_url}}"
+					],
+					"path": [
+						"missions",
+						"{mission_id}",
+						"targets",
+						"{target_id}",
+						""
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "Get list of mission",
+			"protocolProfileBehavior": {
+				"disableBodyPruning": true
+			},
+			"request": {
+				"method": "GET",
+				"header": [],
+				"body": {
+					"mode": "raw",
+					"raw": "",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "{{base_url}}/missions/",
+					"host": [
+						"{{base_url}}"
+					],
+					"path": [
+						"missions",
+						""
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "Mission detail",
+			"request": {
+				"method": "GET",
+				"header": [],
+				"url": {
+					"raw": "{{base_url}}/missions/{id}/",
+					"host": [
+						"{{base_url}}"
+					],
+					"path": [
+						"missions",
+						"{id}",
+						""
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "Delete mission",
+			"request": {
+				"method": "DELETE",
+				"header": [],
+				"url": {
+					"raw": "{{base_url}}/missions/{id}/",
+					"host": [
+						"{{base_url}}"
+					],
+					"path": [
+						"missions",
+						"{id}",
+						""
+					]
+				}
+			},
+			"response": []
+		}
+	]
+}
